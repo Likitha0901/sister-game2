@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Chelli 💗</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(135deg, #ffe0ec, #eadcff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #a33c72;
+  padding: 15px;
+}
+
+.container {
+  background: white;
+  width: 100%;
+  max-width: 450px;
+  padding: 35px 20px;
+  border-radius: 25px;
+  box-shadow: 0 10px 35px #c77ba444;
+}
+
+h1 {
+  font-size: 28px;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  background: #f278aa;
+  color: white;
+  padding: 14px 25px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 10px;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #df4d91;
+}
+
+#gameScreen, #finalScreen {
+  display: none;
+}
+
+#loveButton {
+  position: fixed;
+  background: #ed4c91;
+  font-weight: bold;
+  z-index: 10;
+  white-space: nowrap;
+}
+
+#result {
+  font-size: 21px;
+  font-weight: bold;
+  color: #ec5797;
+}
+
+.heart {
+  font-size: 45px;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="welcome">
+
+  <div class="heart">💗</div>
+
+  <h1>Heyyy Chelli! 🥰</h1>
+
+  <p>
+    Welcome to your special game!
+    Let's see how much fun you can handle 😂
+  </p>
+
+  <button onclick="startGame()">Let's Play 🎮</button>
+
+</div>
+
+
+<div class="container" id="gameScreen">
+
+  <h1 id="question">Question 1 😂</h1>
+
+  <p id="questionText"></p>
+
+  <div id="answers"></div>
+
+  <p id="feedback"></p>
+
+</div>
+
+
+<div class="container" id="finalScreen">
+
+  <div class="heart">💖</div>
+
+  <h1>One Last Challenge! 😏</h1>
+
+  <p>
+    There is something very special
+    I want to tell you...
+  </p>
+
+  <p>But first, catch the button! 😂</p>
+
+</div>
+
+
+<button id="loveButton" style="display:none;">
+  I LOVE YOU CHELLI ❤️
+</button>
+
+
+<script>
+
+const questions = [
+  {
+    q: "Who is the biggest drama queen? 😂",
+    options: ["Me 😎", "You 😂", "Both of us 🤣"],
+    response: [
+      "Obviously! 😂",
+      "Correct answer! 🤣",
+      "Double drama, double trouble 💗"
+    ]
+  },
+  {
+    q: "Who steals things without asking? 😏",
+    options: ["Me", "You", "Both of us"],
+    response: [
+      "Caught you! 😂",
+      "Thief alert! 🚨",
+      "Crime partners forever 🤣"
+    ]
+  },
+  {
+    q: "Who loves the other more? 🥹",
+    options: ["I love you", "You love me", "Equal love 💕"],
+    response: [
+      "Awwww 🥰",
+      "Nice try! 😂",
+      "That's the correct answer 💗"
+    ]
+  }
+];
+
+let current = 0;
+
+function startGame() {
+  document.getElementById("welcome").style.display = "none";
+  document.getElementById("gameScreen").style.display = "block";
+  showQuestion();
+}
+
+function showQuestion() {
+
+  if(current >= questions.length) {
+    document.getElementById("gameScreen").style.display = "none";
+    document.getElementById("finalScreen").style.display = "block";
+
+    setTimeout(showLoveButton, 1200);
+    return;
+  }
+
+  let q = questions[current];
+
+  document.getElementById("question").innerText =
+    "Question " + (current + 1) + " 💗";
+
+  document.getElementById("questionText").innerText = q.q;
+
+  let answerBox = document.getElementById("answers");
+  answerBox.innerHTML = "";
+
+  document.getElementById("feedback").innerText = "";
+
+  q.options.forEach((option, i) => {
+    let btn = document.createElement("button");
+    btn.innerText = option;
+
+    btn.onclick = function() {
+      document.getElementById("feedback").innerText =
+        q.response[i];
+
+      current++;
+
+      setTimeout(showQuestion, 1100);
+    };
+
+    answerBox.appendChild(btn);
+  });
+}
+
+const loveButton = document.getElementById("loveButton");
+
+function showLoveButton() {
+  loveButton.style.display = "block";
+  loveButton.style.left = "50%";
+  loveButton.style.top = "75%";
+  loveButton.style.transform = "translate(-50%, -50%)";
+}
+
+function moveButton() {
+
+  const maxX = window.innerWidth - loveButton.offsetWidth;
+  const maxY = window.innerHeight - loveButton.offsetHeight;
+
+  const x = Math.random() * Math.max(0, maxX);
+  const y = Math.random() * Math.max(0, maxY);
+
+  loveButton.style.left = x + "px";
+  loveButton.style.top = y + "px";
+  loveButton.style.transform = "none";
+}
+
+// Run away from the mouse!
+loveButton.addEventListener("mouseenter", moveButton);
+
+// Run away when she tries to touch it!
+loveButton.addEventListener("touchstart", function(e) {
+  e.preventDefault();
+  moveButton();
+});
+
+loveButton.addEventListener("click", function() {
+
+  loveButton.style.display = "none";
+
+  document.getElementById("finalScreen").innerHTML = `
+    <div class="heart">❤️</div>
+    <h1>I LOVE YOU SO MUCH CHELLI! 🥹</h1>
+    <p>
+      No matter how much we fight,
+      tease each other or argue...
+    </p>
+    <h2>You will always be my favourite person! 💗</h2>
+    <p>Forever my little troublemaker! 🫂</p>
+    <p>Lots of love from your Akka ❤️</p>
+    <button onclick="location.reload()">Play Again 🔄</button>
+  `;
+
+});
+
+</script>
+
+</body>
+</html>
